@@ -3,16 +3,28 @@
 Application de gestion de cinéma. Projet personnel d'apprentissage de la **Clean Architecture** et du
 **Domain-Driven Design** en Java : comprendre chaque choix compte plus qu'avancer vite.
 
+## Organisation du dépôt
+
+- `backend/` : API Spring Boot (domaine, cas d'utilisation, persistance). Tout le code Java actuel est ici.
+- `web-client/` : application Angular pour les clients (à venir).
+- `web-personnel/` : application Angular pour le personnel (à venir).
+- `docs/` : architecture et diagrammes, communs aux trois applications.
+- À la racine : `compose.yaml`, `.env`, la documentation générale.
+
+`web-client/` et `web-personnel/` ne consomment que l'API REST du backend : jamais ses classes, ni la base.
+
 ## Stack
 
 - Java 21, Spring Boot 4, Gradle (wrapper `./gradlew`)
 - Spring Web MVC, Spring Data JPA, Bean Validation, springdoc-openapi
 - PostgreSQL 16, Docker Compose
-- Spring Security : **désactivé pour l'instant** (dépendances commentées dans `build.gradle`), il sera réactivé
+- Spring Security : **désactivé pour l'instant** (dépendances commentées dans `backend/build.gradle`), il sera réactivé
   avec l'authentification. Ne pas l'utiliser ni le réactiver sans demande.
 - Lombok (uniquement dans `infrastructure`)
 
 ## Commandes
+
+Les commandes Gradle se lancent depuis `backend/` ; les commandes Docker Compose depuis la racine.
 
 - Compiler et tester : `./gradlew build`
 - Lancer les tests : `./gradlew test`
@@ -77,7 +89,7 @@ Le projet se développe en **TDD** (Test-Driven Development) : **les tests s'éc
 
 Organisation :
 
-- Les tests reprennent l'arborescence du code (`src/test/java/.../film/domain/entity/FilmTest.java`).
+- Les tests reprennent l'arborescence du code (`backend/src/test/java/.../film/domain/entity/FilmTest.java`).
 - `domain` et `application` : JUnit + AssertJ, sans Spring, avec des repositories en mémoire.
 - `infrastructure` : `@DataJpaTest` ; `interfaces` : `@WebMvcTest`.
 - Les règles d'architecture seront vérifiées par ArchUnit (`ArchitectureTest`).

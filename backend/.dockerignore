@@ -7,8 +7,6 @@ out
 .idea
 .vscode
 *.iml
-docs
 *.md
 Dockerfile
 .dockerignore
-.env

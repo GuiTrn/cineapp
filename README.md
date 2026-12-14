@@ -23,7 +23,13 @@ indépendant des autres et des choix techniques. L'organisation du code est déc
 
 ## Technique
 
-Java 21, Spring Boot 4, Spring Data JPA, PostgreSQL 16, Docker.
+| Dossier | Application | Technologies |
+|---|---|---|
+| [`backend/`](backend) | API REST | Java 21, Spring Boot 4, Spring Data JPA, PostgreSQL 16 |
+| [`web-client/`](web-client) | Site pour les clients (à venir) | Angular |
+| [`web-personnel/`](web-personnel) | Site pour le personnel (à venir) | Angular |
+
+L'environnement local (base et backend) est orchestré par Docker Compose depuis la racine du dépôt.
 
 ### Lancer le projet avec Docker
 
